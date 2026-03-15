@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Urgent Info</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(120deg,#0b3d91,#2a6cff);
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+}
+
+.container{
+text-align:center;
+background:rgba(0,0,0,0.65);
+padding:40px;
+border-radius:20px;
+max-width:520px;
+box-shadow:0 0 40px rgba(0,0,0,0.6);
+}
+
+.banner{
+background:#004cff;
+padding:12px;
+font-size:28px;
+font-weight:bold;
+border-radius:10px;
+animation:pulse 1.2s infinite;
+}
+
+@keyframes pulse{
+0%{box-shadow:0 0 10px white}
+50%{box-shadow:0 0 25px yellow}
+100%{box-shadow:0 0 10px white}
+}
+
+.name{
+font-size:40px;
+margin-top:20px;
+font-weight:bold;
+}
+
+.message{
+font-size:24px;
+margin-top:15px;
+}
+
+.time{
+font-size:50px;
+background:yellow;
+color:black;
+padding:10px 20px;
+border-radius:10px;
+margin-top:20px;
+display:inline-block;
+font-weight:bold;
+}
+
+.countdown{
+margin-top:25px;
+font-size:26px;
+color:#ff4444;
+animation:blink 1s infinite;
+}
+
+@keyframes blink{
+50%{opacity:0.3}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="banner">⚠️ URGENT INFO ⚠️</div>
+
+<div class="name">VERONICA LYAMUYA</div>
+
+<div class="message">
+Tafadhali mu-unblock Jamal kabla ya
+</div>
+
+<div class="time">06:00 PM</div>
+
+<div class="countdown">
+Time Left: <span id="timer"></span>
+</div>
+
+</div>
+
+<script>
+
+let deadline = new Date()
+deadline.setHours(18)
+deadline.setMinutes(0)
+deadline.setSeconds(0)
+
+function updateTimer(){
+
+let now = new Date()
+let diff = deadline - now
+
+if(diff <= 0){
+document.getElementById("timer").innerHTML="TIME IS UP"
+return
+}
+
+let hours = Math.floor(diff / (1000*60*60))
+let minutes = Math.floor((diff % (1000*60*60))/(1000*60))
+let seconds = Math.floor((diff % (1000*60))/1000)
+
+document.getElementById("timer").innerHTML =
+hours+"h "+minutes+"m "+seconds+"s"
+
+}
+
+setInterval(updateTimer,1000)
+
+</script>
+
+</body>
+</html>
